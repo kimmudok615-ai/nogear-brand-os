@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">FXXK FAKES. STAY NATURAL.</title>
+  <rect width="1200" height="630" fill="#0A0A0A"/>
+  <path d="M64 120V64H120 M1080 64H1136v56 M64 536v30h30 M1106 566h30v-30" fill="none" stroke="#2B2B2B" stroke-width="2"/>
+  <path d="M64 465H1136 M866 488v16 M890 488v16 M914 488v16 M938 488v16 M962 488v16 M986 488v16 M1010 488v16 M1034 488v16 M1058 488v16 M1082 488v16 M1106 488v16 M1130 488v16 M866 488H1136" fill="none" stroke="#2B2B2B" stroke-width="1"/>
+  <rect x="64" y="134" width="68" height="8" fill="#FF0000"/>
+  <g fill="#E8E8E8" font-family='"IBM Plex Mono", "Courier", monospace' font-size="20" letter-spacing="2">
+    <text x="89" y="110">c/o NOGEAR, SEOUL</text>
+    <text x="1112" y="110" text-anchor="end">CAT.NO / NG</text>
+    <text x="64" y="544">LOT / NATURAL</text>
+    <text x="1112" y="544" text-anchor="end">1200 × 630</text>
+  </g>
+  <g font-family='"Bank Gothic", "Archivo Black", "Arial Black", sans-serif' font-weight="900" letter-spacing="4">
+    <text x="64" y="285" fill="#E8E8E8" font-size="121">FXXK FAKES.</text>
+    <text x="64" y="389" fill="#FF0000" font-size="96">STAY NATURAL.</text>
+  </g>
+</svg>

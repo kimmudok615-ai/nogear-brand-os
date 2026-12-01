@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" role="img" aria-labelledby="title">
+  <title id="title">FXXK FAKES. STAY NATURAL.</title>
+  <rect width="1080" height="1920" fill="#0A0A0A"/>
+  <path d="M64 120V64H120 M960 64H1016v56 M64 1826v30h30 M986 1856h30v-30" fill="none" stroke="#2B2B2B" stroke-width="4"/>
+  <path d="M64 1120H1016 M746 1295v499 M770 1295v499 M794 1295v499 M818 1295v499 M842 1295v499 M866 1295v499 M890 1295v499 M914 1295v499 M938 1295v499 M962 1295v499 M986 1295v499 M1010 1295v499 M746 1295H1016 M746 1319H1016 M746 1343H1016 M746 1367H1016 M746 1391H1016 M746 1415H1016 M746 1439H1016 M746 1463H1016 M746 1487H1016 M746 1511H1016 M746 1535H1016 M746 1559H1016 M746 1583H1016 M746 1607H1016 M746 1631H1016 M746 1655H1016 M746 1679H1016 M746 1703H1016 M746 1727H1016 M746 1751H1016 M746 1775H1016" fill="none" stroke="#2B2B2B" stroke-width="1"/>
+  <rect x="64" y="584" width="68" height="8" fill="#FF0000"/>
+  <g fill="#E8E8E8" font-family='"IBM Plex Mono", "Courier", monospace' font-size="24" letter-spacing="2">
+    <text x="89" y="110">c/o NOGEAR, SEOUL</text>
+    <text x="992" y="110" text-anchor="end">CAT.NO / NG</text>
+    <text x="64" y="1834">LOT / NATURAL</text>
+    <text x="992" y="1834" text-anchor="end">1080 × 1920</text>
+  </g>
+  <g font-family='"Bank Gothic", "Archivo Black", "Arial Black", sans-serif' font-weight="900" letter-spacing="4">
+    <text x="64" y="740" fill="#E8E8E8" font-size="126">FXXK FAKES.</text>
+    <text x="64" y="869" fill="#FF0000" font-size="90">STAY NATURAL.</text>
+  </g>
+</svg>

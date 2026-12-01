@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nogear-brand-os"
+version = "0.1.0"
+description = "Brand-as-Code compiler and Anti-Slop linter for NOGEAR"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE", "UNICODE-LICENSE.txt"]
+authors = [{name = "FXXK FAKES STUDIO / NOGEAR"}]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Environment :: Console",
+]
+
+[project.scripts]
+brand-os = "nogear_brand_os.brand_os:main"
+brand-lint = "nogear_brand_os.brand_lint:main"
+
+[tool.setuptools]
+packages = ["nogear_brand_os"]
+package-dir = {"nogear_brand_os" = "."}
+
+[tool.setuptools.package-data]
+nogear_brand_os = ["BRAND.md", "DESIGN.md"]

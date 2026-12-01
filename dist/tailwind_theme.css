@@ -1,0 +1,21 @@
+@theme static {
+  --color-*: initial;
+  --radius-*: initial;
+  --color-ng-black: #0A0A0A;
+  --color-ng-ink: #141414;
+  --color-ng-carbon: #1C1C1C;
+  --color-ng-graphite: #2B2B2B;
+  --color-ng-iron: #3A3A3A;
+  --color-ng-steel: #555555;
+  --color-ng-ash: #8A8A8A;
+  --color-ng-smoke: #B8B8B8;
+  --color-ng-bone: #E8E8E8;
+  --color-ng-red: #FF0000;
+  --font-ng-display: "Bank Gothic", "Archivo Black", "Arial Black", sans-serif;
+  --font-ng-body: "Helvetica Neue", "Noto Sans KR", "Arial", sans-serif;
+  --font-ng-label: "Arial Narrow", "Arial", sans-serif;
+  --font-ng-mono: "IBM Plex Mono", "Courier", monospace;
+  --radius-ng: 0px;
+  --border-width-ng: 1px;
+  --ease-ng: cubic-bezier(0.22, 1, 0.36, 1);
+}
