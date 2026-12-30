@@ -1,0 +1,46 @@
+name: Brand OS Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run Safety-12 gate
+        run: python scripts/safety_gate.py
+
+      - name: Verify deterministic dist compilation
+        run: python brand_os.py && git diff --exit-code dist/
+
+      - name: Run Anti-Slop linter on dist
+        run: python brand_lint.py dist/
+
+      - name: Package verified dist bundle and checksums
+        run: |
+          ARCHIVE="nogear-brand-os-${GITHUB_REF_NAME}-dist.tar.gz"
+          tar -czf "$ARCHIVE" dist BRAND.md DESIGN.md LICENSE UNICODE-LICENSE.txt
+          sha256sum "$ARCHIVE" > SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        run: |
+          ARCHIVE="nogear-brand-os-${GITHUB_REF_NAME}-dist.tar.gz"
+          gh release create "$GITHUB_REF_NAME" "$ARCHIVE" SHA256SUMS.txt \
+            --title "NOGEAR Brand OS ${GITHUB_REF_NAME}" \
+            --generate-notes

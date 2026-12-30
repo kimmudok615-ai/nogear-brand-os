@@ -1,0 +1,113 @@
+name: Safety-12 Auto-Merge Gate
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+      - labeled
+      - unlabeled
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge-gate:
+    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.actor == github.repository_owner }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+    steps:
+      - name: Evaluate AUTO_PR_MERGE allowlist vs D2_HARD_GATE denylist
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+
+          pr_number = os.environ["PR_NUMBER"]
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          raw = subprocess.check_output(
+              ["gh", "pr", "view", pr_number, "--json", "files,labels,isDraft,autoMergeRequest"],
+              text=True,
+          )
+          data = json.loads(raw)
+          files = [entry["path"] for entry in data.get("files", [])]
+          labels = {entry["name"].lower() for entry in data.get("labels", [])}
+          auto_armed = data.get("autoMergeRequest") is not None
+
+          blocked_labels = labels & {"do-not-merge", "d2-manual", "wip"}
+          denylist_exact = {
+              "brand_os.py",
+              "brand_lint.py",
+              "pyproject.toml",
+              "LICENSE",
+              "UNICODE-LICENSE.txt",
+              "SECURITY.md",
+          }
+          allowlist_exact = {"BRAND.md", "DESIGN.md", "README.md"}
+
+          def is_denied(path: str) -> bool:
+              return (
+                  path.startswith(".github/")
+                  or path.startswith("scripts/")
+                  or path in denylist_exact
+              )
+
+          def is_allowed(path: str) -> bool:
+              return (
+                  path in allowlist_exact
+                  or path.startswith("dist/")
+                  or path.startswith("tests/")
+              )
+
+          denied_files = [p for p in files if is_denied(p)]
+          outside_allowlist = [p for p in files if not is_allowed(p)]
+
+          reasons = []
+          if data.get("isDraft"):
+              reasons.append("PR is still a draft")
+          if blocked_labels:
+              reasons.append(f"blocked labels present: {sorted(blocked_labels)}")
+          if len(files) > 10:
+              reasons.append(f"file count {len(files)} exceeds AUTO_PR_MERGE cap (10)")
+          if not files:
+              reasons.append("no changed files detected")
+          if denied_files:
+              reasons.append(f"D2_HARD_GATE paths touched: {denied_files}")
+          if outside_allowlist and not denied_files:
+              reasons.append(f"paths outside allowlist (fail-closed): {outside_allowlist}")
+
+          if reasons:
+              decision = "D2_HARD_GATE (manual review required)"
+              if auto_armed:
+                  subprocess.run(
+                      ["gh", "pr", "merge", pr_number, "--disable-auto"],
+                      check=True,
+                  )
+                  decision += " — auto-merge disarmed"
+          else:
+              subprocess.run(
+                  ["gh", "pr", "merge", pr_number, "--auto", "--squash", "--delete-branch"],
+                  check=True,
+              )
+              decision = "AUTO_PR_MERGE (auto-merge armed: squash + delete-branch after required CI checks)"
+
+          lines = [
+              f"## Auto-Merge Gate — PR #{pr_number}",
+              "",
+              f"- **Decision:** {decision}",
+              f"- **Changed files ({len(files)}):** " + (", ".join(f"`{p}`" for p in files) if files else "none"),
+          ]
+          if reasons:
+              lines.append("- **Reasons:** " + "; ".join(reasons))
+          report = "\n".join(lines) + "\n"
+          print(report)
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as fh:
+                  fh.write(report)
+          PY
