@@ -1,0 +1,40 @@
+name: Brand OS CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit tests from repo root
+        run: python -m unittest discover -s tests -v
+
+      - name: Run unit tests from external directory
+        working-directory: /tmp
+        run: python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -v
+
+      - name: Verify deterministic dist compilation
+        run: python brand_os.py && git diff --exit-code dist/
+
+      - name: Run Anti-Slop linter on dist
+        run: python brand_lint.py dist/

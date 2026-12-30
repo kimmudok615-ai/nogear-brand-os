@@ -2,7 +2,7 @@
 
 > **Purpose:** Durable brand identity, voice, channel boundaries, and non-negotiable guardrails for AI agents (Claude Code, Codex, Hermes, OpenMausBot, Gemini/Antigravity, Stitch, HyperFrames/Remotion).
 > **Visual Token Companion:** `./DESIGN.md` (NOGEAR Brutalist Design System)
-> **Updated:** 2026-12-01
+> **Updated:** 2026-12-30
 
 ---
 
@@ -39,3 +39,14 @@
   1. Real footage + deterministic code/OpenCut/FFmpeg edit (**0원**)
   2. Code-rendered kinetic typography & editorial motion graphics via HyperFrames/Remotion/FFmpeg (**0원**)
   3. Bounded AI generation (Higgsfield / Seedance 2.5 / Kling 4.0) **only after R2 cost approval** and only where real filming is impossible.
+
+---
+
+## 4. Four-Axis Expansion Roadmap & Support Track (2026-12-21 Canonical)
+
+- **Four-Axis Brand Roadmap:**
+  1. **Apparel:** Core functional training wear paired with limited off-gym drops.
+  2. **Training Gear (`GEAR`):** Belts, backpacks, bottles, lifting straps, and knee wraps transitioning from drop validation to permanent core assortment.
+  3. **Functional Drinks & Supplements:** Energy and electrolyte drinks, expanding into pre-workout and creatine lines.
+  4. **`NOGEAR GYM`:** Offline space embodying natural fitness culture and community.
+- **Support Track Separation (`Track C`):** The official customer support hub (`https://track.nogear.kr/help`) uses a high-legibility light surface and formal Korean (`-습니다`, zero `-요` endings), strictly separated from Track A campaign surfaces.
