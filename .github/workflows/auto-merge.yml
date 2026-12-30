@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
     steps:
       - name: Evaluate AUTO_PR_MERGE allowlist vs D2_HARD_GATE denylist
